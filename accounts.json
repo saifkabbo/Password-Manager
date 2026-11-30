@@ -1,12 +1,17 @@
 [
     {
         "website": "google",
-        "username": "username",
-        "password": "password"
+        "username": "fakeuser",
+        "password": "fakepass"
     },
     {
         "website": "google",
         "username": "saif",
-        "password": "4569\u00e0G\u00e0M566"
+        "password": "4569"
+    },
+    {
+        "website": "youtube",
+        "username": "gld",
+        "password": "cd \"d:\\Password_Manager\""
     }
 ]

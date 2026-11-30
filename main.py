@@ -13,7 +13,17 @@ def load_accounts():
 def add_account():
     website = input("Enter website: ").strip().lower()
     username = input("Enter username: ").strip()
-    password = getpass.getpass("Enter password: ")
+    print("1. Enter password manually")
+    print("2. Generate password")
+    choice = input("Choose an option: ")
+    if choice == "1":
+        password = getpass.getpass("Enter password: ")
+    elif choice == "2":
+        password = generate_and_show_password()
+    else:
+        print("Choose a valid number!")
+        return
+    
 
     account = {
         "website": website,
@@ -22,7 +32,7 @@ def add_account():
     }
 
     accounts.append(account)
-    save_account()
+    save_accounts()
     print("Account added successfully!")
 
 
@@ -35,10 +45,10 @@ def view_accounts():
         print("--------------------")
         print("Website:", account["website"])
         print("Username:", account["username"])
-        print("Password:", account["password"])
+        print("Password:","*"*len(account["password"]))
 
 
-def save_account():
+def save_accounts():
     with open("accounts.json", "w") as file:
         json.dump(accounts, file, indent=4)
 
@@ -53,21 +63,50 @@ def search_account():
             print("Username: ",account["username"])
             return
     print("Account not found!")
-    return
+
+def reveal_password():
+    search = input("Enter website to search: ").strip().lower()
+    for account in accounts:
+        if account["website"]==search:
+            print("Website: ",account["website"])
+            print("Username: ",account["username"])
+            print("Password: ",account["password"])
+            return
+    print("Account not found!")
+    
+
 
 def update_account():
     website = input("Enter website: ").strip().lower()
-
     for account in accounts:
         if account["website"] == website:
-            new_username = input("Enter new username: ").strip()
-
-            account["username"]=new_username
-
-            save_account()
-            print("Username updated!")
-            return
-
+            print("1. Update username")
+            print("2. Update password")
+            print("3. Update both")
+            choice = input("Enter your Choice\n")
+            if choice == "1":
+                new_username = input("Enter new username: ").strip()
+                account["username"]=new_username
+                save_accounts()
+                print("Username updated!")
+                return
+            elif choice == "2":
+                new_password = getpass.getpass("Enter new password: ")
+                account["password"]=new_password
+                save_accounts()
+                print("Password updated!")
+                return
+            elif choice == "3":
+                new_username = input("Enter new username: ").strip()
+                new_password = getpass.getpass("Enter new password: ")
+                account["password"]=new_password
+                account["username"]=new_username
+                save_accounts()
+                print("Account updated successfully!")
+                return
+            else:
+                print("Choose a valid option.")
+                return
     print("Account not found!")
 
 def delete_account():
@@ -76,12 +115,13 @@ def delete_account():
     for account in accounts:
         if account["website"] == website:
             accounts.remove(account)
-            save_account()
+            save_accounts()
             print("Account deleted successfully!")
             return
 
     print("Account not found!")
 
+from generate_password import generate_and_show_password
 
 while True:
     print("\n===== PASSWORD MANAGER =====")
@@ -90,7 +130,9 @@ while True:
     print("3. Search Account")
     print("4. Update Account")
     print("5. Delete Account")
-    print("6. Exit")
+    print("6. Generate Password")
+    print("7. Reveal Password")
+    print("8. Exit")
 
     choice = input("Choose an option: ").strip()
 
@@ -105,6 +147,10 @@ while True:
     elif choice == "5":
         delete_account()
     elif choice == "6":
+        generate_and_show_password()
+    elif choice == "7":
+        reveal_password()
+    elif choice == "8":
         print("Goodbye!")
         break
     else:
