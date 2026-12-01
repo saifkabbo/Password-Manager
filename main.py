@@ -1,14 +1,13 @@
 import getpass
-import json
-from vault import start_vault
+from vault import start_vault,verify_master_password
+from generate_password import generate_and_show_password
 
-def load_accounts():
+'''def load_accounts():
     try:
         with open("accounts.json", "r") as file:
             return json.load(file)
     except FileNotFoundError:
-        return []
-
+        return []'''
 
 def add_account():
     website = input("Enter website: ").strip().lower()
@@ -49,11 +48,17 @@ def view_accounts():
 
 
 def save_accounts():
-    with open("accounts.json", "w") as file:
-        json.dump(accounts, file, indent=4)
+    from vault import save_accounts as save_encrypted_accounts
+    save_encrypted_accounts(accounts, salt, key)
 
 
-accounts = load_accounts()
+result = start_vault()
+
+if result is None:
+    print("Unable to unlock vault. Exiting.")
+    exit()
+
+accounts, salt, key = result
 
 def search_account():
     search = input("Enter website to search: ").strip().lower()
@@ -65,6 +70,12 @@ def search_account():
     print("Account not found!")
 
 def reveal_password():
+    master_password = getpass.getpass("Confirm master password: ")
+
+    if not verify_master_password(master_password, salt, key):
+        print("Incorrect master password!")
+        return
+
     search = input("Enter website to search: ").strip().lower()
     for account in accounts:
         if account["website"]==search:
@@ -75,8 +86,18 @@ def reveal_password():
     print("Account not found!")
     
 
+def confirm_master_password():
+    for attempt in range(3):
+        password = getpass.getpass("Confirm master password: ")
+        if verify_master_password(password, salt, key):
+            return True
+        print("Incorrect master password!")
+    print("Too many incorrect attempts.")
+    return False
 
 def update_account():
+    if not confirm_master_password():
+        return
     website = input("Enter website: ").strip().lower()
     for account in accounts:
         if account["website"] == website:
@@ -110,6 +131,8 @@ def update_account():
     print("Account not found!")
 
 def delete_account():
+    if not confirm_master_password():
+        return
     website = input("Enter website to delete: ").strip().lower()
 
     for account in accounts:
