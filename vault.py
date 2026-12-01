@@ -3,6 +3,7 @@ import json
 import base64
 from cryptography.fernet import InvalidToken
 import os
+import hmac
 
 from encryption import generate_salt, derive_key, encrypt_data, decrypt_data
 
@@ -110,10 +111,13 @@ def start_vault():
         save_accounts([], salt, key)
         return [], salt, key
 
-if __name__ == "__main__":
+'''if __name__ == "__main__":
     salt, key = create_vault()
-    print("Vault credentials created successfully!")
+    print("Vault credentials created successfully!")'''
 
+def verify_master_password(password, salt, key):
+    entered_key = derive_key(password, salt)
+    return hmac.compare_digest(entered_key, key)
 
 
 
