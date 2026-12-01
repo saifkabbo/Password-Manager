@@ -1,6 +1,6 @@
 import getpass
 import json
-
+from vault import start_vault
 
 def load_accounts():
     try:
@@ -156,4 +156,3 @@ while True:
     else:
         print("Invalid choice!")
 
-        
