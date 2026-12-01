@@ -2,7 +2,7 @@ import json
 import base64
 import os
 
-from cryptography.fernet import Fernet  # noqa: I001
+from cryptography.fernet import Fernet
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
 def generate_key():
