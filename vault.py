@@ -11,6 +11,9 @@ def create_vault():
 
     while True:
         master_password = getpass.getpass("Create master password: ")
+        if len(master_password) < 12:
+            print("Master password must be at least 12 characters!")
+            continue
         confirm_password = getpass.getpass("Confirm master password: ")
 
         if master_password == confirm_password:
@@ -107,9 +110,9 @@ def start_vault():
         save_accounts([], salt, key)
         return [], salt, key
 
-
-
-
+if __name__ == "__main__":
+    salt, key = create_vault()
+    print("Vault credentials created successfully!")
 
 
 
